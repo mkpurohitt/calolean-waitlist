@@ -35,7 +35,11 @@ export default function WaitlistPage() {
       setMessage("You're on the list! Keep an eye on your inbox.");
       setEmail("");
     } catch (error) {
-      console.error("Error adding document: ", error);
+      const code = (error as { code?: string })?.code;
+      // Log the Firebase error code so failures are diagnosable from the
+      // browser console. "permission-denied" almost always means the
+      // Firestore security rules are blocking the write (see firestore.rules).
+      console.error("Error adding to waitlist:", code ?? "unknown", error);
       setStatus("error");
       setMessage("Something went wrong. Please try again.");
     }
